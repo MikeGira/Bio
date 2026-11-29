@@ -62,6 +62,9 @@ export const NOTIFY_EMAIL         = process.env.NOTIFY_EMAIL || 'chrismikeparker
 // Trailing slashes stripped: browser Origin headers never have one, and db.js
 // compares Origin === SITE_URL verbatim — a slash in the env var 403s all POSTs.
 export const SITE_URL             = (process.env.SITE_URL || 'https://bio-two-eta.vercel.app').replace(/\/+$/, '');
+// Every address the site is served from. A form posted from an address missing here is refused with
+// 403 (bio.makinyx.com was, until 2026-11-28). site-health.js probes each one.
+export const ALLOWED_ORIGINS = new Set([SITE_URL, 'https://bio-two-eta.vercel.app', 'https://bio.makinyx.com']);
 
 export async function supabase(path, method = 'GET', body = null) {
   const prefer = method === 'POST' ? 'return=representation' : method === 'PATCH' ? 'return=minimal' : '';
