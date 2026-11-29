@@ -6,11 +6,13 @@ on:
     paths:
       - '**/*.html'
       - 'scripts/check-ai-tells.js'
+      - 'scripts/check-nav-dropdown.js'
       - '.github/workflows/content-lint.yml'
   pull_request:
     paths:
       - '**/*.html'
       - 'scripts/check-ai-tells.js'
+      - 'scripts/check-nav-dropdown.js'
       - '.github/workflows/content-lint.yml'
 
 permissions:
@@ -28,3 +30,6 @@ jobs:
       # Uses the runner's preinstalled Node (built-in modules only, no deps to install).
       - name: Run AI-tell content check
         run: node scripts/check-ai-tells.js
+
+      - name: Nav dropdowns stay reachable (centred, click and keyboard open)
+        run: node scripts/check-nav-dropdown.js

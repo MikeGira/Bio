@@ -109,12 +109,12 @@ header{position:fixed;top:0;left:0;right:0;z-index:200;padding:10px 16px}
 .nav-link{display:flex;align-items:center;gap:5px;padding:6px 10px;border-radius:var(--r-sm);font-size:.8rem;color:var(--hi);transition:color .15s,background .15s;cursor:pointer;white-space:nowrap;border:none;background:none;font-family:var(--font)}
 .nav-link:hover,.nav-item:hover .nav-link{color:var(--hi);background:var(--line)}
 .nav-caret{font-size:.55rem;opacity:.5;transition:transform .2s}
-.nav-item:hover .nav-caret{transform:rotate(180deg)}
-.nav-dropdown{position:absolute;top:100%;left:50%;padding-top:10px;opacity:0;pointer-events:none;transition:opacity .18s;z-index:300}
+.nav-item:hover .nav-caret,.nav-item.open .nav-caret,.nav-item:focus-within .nav-caret{transform:rotate(180deg)}
+.nav-dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);padding-top:10px;opacity:0;pointer-events:none;transition:opacity .18s;z-index:300}
 .nav-dropdown-inner{background:var(--bg1);border:1px solid var(--line2);border-radius:var(--r-lg);padding:8px;min-width:220px;transform:translateY(-6px);transition:transform .18s;box-shadow:0 20px 60px rgba(0,0,0,.4)}
 [data-theme="light"] .nav-dropdown-inner{box-shadow:0 8px 32px rgba(0,0,0,.14);border-color:var(--line3)}
-.nav-item:hover .nav-dropdown{opacity:1;pointer-events:all}
-.nav-item:hover .nav-dropdown-inner{transform:translateY(0)}
+.nav-item:hover .nav-dropdown,.nav-item.open .nav-dropdown,.nav-item:focus-within .nav-dropdown{opacity:1;pointer-events:all}
+.nav-item:hover .nav-dropdown-inner,.nav-item.open .nav-dropdown-inner,.nav-item:focus-within .nav-dropdown-inner{transform:translateY(0)}
 .nav-dropdown a{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:var(--r-sm);font-size:.85rem;color:var(--mid);transition:color .15s,background .15s;text-decoration:none}
 .nav-dropdown a:hover{color:var(--hi);background:var(--line)}
 .nav-dropdown a .dd-icon{width:30px;height:30px;border-radius:8px;background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -1444,6 +1444,21 @@ const _sectionObs=new IntersectionObserver(entries=>{
 });
 
 // FORM + SECURITY + AI all preserved from previous version
+// Nav dropdowns: centred under their button (a dropdown anchored at the button's midpoint left a dead
+// zone under its left half, so moving the mouse straight down closed the menu), and openable by click,
+// tap and keyboard rather than hover only. Guarded by scripts/check-nav-dropdown.js.
+(function(){
+  const items=[...document.querySelectorAll('.nav-item')].filter(li=>li.querySelector(':scope > button.nav-link')&&li.querySelector('.nav-dropdown'));
+  const closeAll=except=>items.forEach(li=>{if(li!==except){li.classList.remove('open');li.querySelector(':scope > button').setAttribute('aria-expanded','false');}});
+  items.forEach(li=>{
+    const btn=li.querySelector(':scope > button.nav-link');
+    btn.setAttribute('aria-haspopup','true');btn.setAttribute('aria-expanded','false');
+    btn.addEventListener('click',e=>{e.stopPropagation();const open=!li.classList.contains('open');closeAll(li);li.classList.toggle('open',open);btn.setAttribute('aria-expanded',String(open));});
+    li.querySelectorAll('.nav-dropdown a').forEach(a=>a.addEventListener('click',()=>{closeAll();a.blur();}));
+  });
+  document.addEventListener('click',e=>{if(!e.target.closest('.nav-item'))closeAll();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeAll();if(document.activeElement&&document.activeElement.closest('.nav-item'))document.activeElement.blur();}});
+})();
 </script>
 <script>
 const FORMSPREE_ID = 'mrerqydd';
