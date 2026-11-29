@@ -14,7 +14,7 @@ Michael Twagirayezu (sole proprietor) takes the security of this site (Bio / Por
 - We will credit reporters who wish to be acknowledged (optional).
 
 ## Scope
-In scope: `https://bio-two-eta.vercel.app` and its `/api` serverless functions. Out of scope: third-party services (Vercel, Supabase, Resend, Anthropic, Formspree, GitHub) — report those to the respective provider.
+In scope: `https://bio-two-eta.vercel.app` and its `/api` serverless functions. Out of scope: third-party services (Vercel, Supabase, Resend, Anthropic, GitHub) — report those to the respective provider.
 
 ## Safe harbor
 Good-faith research consistent with this policy will not lead to legal action by Michael Twagirayezu.

@@ -47,5 +47,5 @@ Rotate any that may be exposed:
 - When unsure, consult counsel; document the decision and rationale.
 
 ## Contacts
-- Hosting: Vercel · Database: Supabase · Email: Resend · AI: Anthropic · Contact-form fallback: Formspree · Source/CI: GitHub
+- Hosting: Vercel · Database: Supabase · Email: Resend · AI: Anthropic · Source/CI: GitHub
 - Status pages: vercel-status.com · status.supabase.com · status.resend.com · status.anthropic.com

@@ -18,7 +18,7 @@ This is a personal portfolio site. It collects limited personal data through thr
 
 | Feature | Personal data | Storage |
 |---|---|---|
-| Contact form | Name, email, message | Supabase `contact_submissions` (+ Formspree fallback); email notification via Resend |
+| Contact form | Name, email, message | Supabase `contact_submissions`; email notification via Resend |
 | Newsletter / subscribe | Email | Supabase subscribers; unsubscribe via signed link |
 | Phoenix AI assistant | Conversation content the visitor types | Sent to Anthropic via a server-side proxy; not used for any other purpose |
 | Analytics | Page/feature events (no raw IP stored client-visible) | Supabase `analytics_events` |
@@ -44,7 +44,6 @@ This is a personal portfolio site. It collects limited personal data through thr
 | Supabase | Postgres / REST / RLS | Contact + subscriber PII, analytics | us-east-1 (AWS, N. Virginia, USA) | SOC 2 Type II |
 | Resend | Transactional email | Recipient + notification email, content | US | SOC 2 |
 | Anthropic | AI inference (Phoenix assistant) | Visitor conversation content (no secrets/PII by design) | US | SOC 2 Type II |
-| Formspree | Contact-form fallback | Name, email, message | US | SOC 2 |
 | GitHub | Source control / CI | Code, CI metadata | US | SOC 2, ISO 27001 |
 
 Each is reviewed at least annually and whenever the integration changes.

@@ -85,9 +85,9 @@ A production-grade Progressive Web App (PWA) serving as Michael Twagirayezu's pr
 
 ### Contact and Email
 
-- Contact form — Formspree delivery + Supabase storage + client-side validation
+- Contact form: stored in Supabase and emailed via Resend through /api/db, with client-side validation
 - Email notifications via Resend — contact form triggers a notification to Michael; newsletter subscribe sends a welcome email to the subscriber and a notification to Michael
-- Mailto fallback if Formspree is not configured
+- Mailto fallback if the API call fails
 
 ### PWA
 
@@ -169,7 +169,7 @@ Bio/
 | AI Proxy | Vercel Serverless Function (Node.js) |
 | Database | Supabase (PostgreSQL + REST API + RLS) |
 | Email | Resend API |
-| Contact Form | Formspree + Supabase |
+| Contact Form | Supabase + Resend (/api/db) |
 | Hosting | Vercel |
 | CI/CD | GitHub Actions |
 | PWA | Service Worker + Web App Manifest |
@@ -241,8 +241,6 @@ Vercel Dashboard → Settings → Environment Variables → add each variable fr
 Supabase Dashboard → SQL Editor → New Query → paste `database/schema.sql` → Run.
 Confirms 4 tables created: `blog_post_views`, `contact_submissions`, `newsletter_subscribers`, `page_views`.
 
-**5. Set up Formspree**
-[formspree.io](https://formspree.io) → New Form → copy the ID → update `const FORMSPREE_ID` in `index.html` → push.
 
 **6. Verify Resend sending domain**
 Resend Dashboard → Domains → Add Domain → add DNS records at your registrar → Verify.
