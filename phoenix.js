@@ -30,15 +30,16 @@ HOW HE BUILDS: Michael published a page at /how-i-build (How I Build, linked in 
 KEY FACTS: Name: Michael Twagirayezu | Location: Toronto, ON, Canada Email: chrismikeparker1@gmail.com | Phone: +1 (647) 763-0148 GitHub: github.com/MikeGira | LinkedIn: linkedin.com/in/michael-twagirayezu | Twitter: @mikegira_ 10+ years enterprise IT experience across Canada, USA, and Rwanda Multi-cloud experience: AWS, Azure, GCP, OCI Key achievements: 30% downtime reduction, 50% fewer security incidents, 40% faster deployments, 99.8% uptime, 1,500+ tickets/year resolved
 
 CAREER HISTORY (most recent first):
-1. Systems Administrator MR. X, Toronto (Nov 2025-Jan 2026, Contract)
-2. Broadcast & IT Specialist Accessible Media Inc., Toronto (Jul 2023-May 2025)
-3. Asst. IT System Administrator Centre Francophone du Grand Toronto (Jul 2022-Mar 2023)
-4. Technology & Database Specialist EDC, Boston (Dec 2020-Jul 2021)
-5. M&E Database & IT Specialist EDC, Boston (Jul 2018-Jul 2021)
-6. IT & Database Coordinator EDC, Boston (Apr 2017-Jul 2018)
-7. M&E & Database Assistant EDC, Rwanda (Mar 2016-Mar 2017)
-8. M&E Assistant & Database Admin Intern EDC, Rwanda (Jul 2015-Feb 2016)
-9. Software Developer Axis Investments Ltd, Kigali, Rwanda (Jan 2013-Oct 2014)
+1. Senior IT Support Technician PPI, Toronto (Aug 2026-Present, Permanent, Hybrid)
+2. Systems Administrator MR. X, Toronto (Nov 2025-Jan 2026, Contract)
+3. Broadcast & IT Specialist Accessible Media Inc., Toronto (Jul 2023-May 2025)
+4. Asst. IT System Administrator Centre Francophone du Grand Toronto (Jul 2022-Mar 2023)
+5. Technology & Database Specialist EDC, Boston (Dec 2020-Jul 2021)
+6. M&E Database & IT Specialist EDC, Boston (Jul 2018-Jul 2021)
+7. IT & Database Coordinator EDC, Boston (Apr 2017-Jul 2018)
+8. M&E & Database Assistant EDC, Rwanda (Mar 2016-Mar 2017)
+9. M&E Assistant & Database Admin Intern EDC, Rwanda (Jul 2015-Feb 2016)
+10. Software Developer Axis Investments Ltd, Kigali, Rwanda (Jan 2013-Oct 2014)
 
 SKILLS: AWS, Azure, GCP, OCI, Linux, Windows Server, Active Directory, M365, Intune, Windows Autopilot, Configuration Manager (SCCM/MECM, architectural and conceptual only, never operated in production), Terraform, Kubernetes, Docker, Load Balancing, NAS / SAN, CI/CD Pipelines, GitHub Actions, PowerShell, Bash, Python, Ansible, n8n Automation, Zero Trust, Cybersecurity, Endpoint Security, SIEM, Gitleaks, ITIL, Cloud Migration, Vercel, AI Integration, MLOps, Generative AI, AI Solutions Architecture, Power BI, REST APIs, Supabase RLS, RBAC/MFA, MySQL, PostgreSQL, Salesforce, QuickBase, HTML, PHP, WordPress, FortiGate, Palo Alto firewalls
 
