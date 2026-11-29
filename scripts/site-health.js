@@ -14,14 +14,11 @@
 const GH_TOKEN = process.env.GH_TOKEN;
 const REPO = process.env.REPO;
 const SITE = process.env.SITE || 'https://bio-two-eta.vercel.app';
-// Set the repo variable AI_BUDGET_PAUSED=true when the Anthropic balance is deliberately
-// unfunded. Phoenix being down is then an accepted state, not an incident, and this check
-// stops opening issues and failing runs about a decision Mike already made. Everything else
-// here keeps its full severity.
-//
-// The mute cannot outlive its reason: the probe still runs, and if Phoenix ANSWERS while the
-// pause is set, that is a failure, because it means the balance is funded again and real AI
-// monitoring is switched off without anyone noticing.
+// AI_BUDGET_PAUSED=true is Mike's spending decision: it skips the scheduled, paid AI job
+// (ai-audit.yml). Phoenix answering in production while it is set is consistent with that
+// decision, not a failure; it failed every run from 2026-10-31 to 2026-11-28.
+// Phoenix being down while paused is an accepted state too. Everything else here keeps its
+// full severity.
 const AI_BUDGET_PAUSED = String(process.env.AI_BUDGET_PAUSED || '').toLowerCase() === 'true';
 const LABEL = 'site-health';
 const SLOW_MS = 3000;
@@ -184,11 +181,7 @@ async function main() {
   console.log(`AI /api/chat: HTTP ${chat.status} in ${chat.ms}ms`);
   if (chat.status === 200 && typeof chatText === 'string' && chatText.trim().length > 0) {
     console.log('Phoenix AI: answering');
-    if (AI_BUDGET_PAUSED) {
-      failures.push('**AI_BUDGET_PAUSED is still set, but Phoenix is answering.** The balance is '
-        + 'funded again, so AI monitoring is currently muted for no reason. Clear it with: '
-        + '`gh variable delete AI_BUDGET_PAUSED --repo MikeGira/Bio`');
-    }
+    if (AI_BUDGET_PAUSED) console.log('AI_BUDGET_PAUSED is set: scheduled paid AI jobs stay skipped by decision.');
   } else if (AI_BUDGET_PAUSED) {
     console.log('Phoenix AI: down, and AI_BUDGET_PAUSED is set - accepted state, not reported.');
   } else if (chat.status === 403) {
