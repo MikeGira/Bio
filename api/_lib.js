@@ -93,7 +93,7 @@ export async function sendEmail({ to, subject, html }) {
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { 'Authorization': `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: `Stack Signal <hello@blog.h0m3labs.store>`, to: Array.isArray(to) ? to : [to], subject, html }),
+      body: JSON.stringify({ from: `Stack Signal <hello@makinyx.com>`, to: Array.isArray(to) ? to : [to], subject, html }),
     });
     const data = await res.json();
     if (!res.ok) console.error('Resend error:', data);
