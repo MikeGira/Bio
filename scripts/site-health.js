@@ -176,6 +176,24 @@ async function main() {
     failures.push(`**API failing:** /api/db returned ${api.status || `0 (${api.error})`}.`);
   }
 
+  // Each address the site is served from must be able to post the contact form. The probe sends an
+  // empty body, so a passing origin check answers 400 "Missing required fields" and nothing is stored
+  // or emailed; a 403 means that address is refused. Caught 2026-11-28: bio.makinyx.com was refused.
+  for (const origin of ['https://bio-two-eta.vercel.app', 'https://bio.makinyx.com']) {
+    try {
+      const r = await fetch(`${SITE}/api/db?action=contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Origin: origin, 'User-Agent': UA },
+        body: '{}',
+        signal: AbortSignal.timeout(15000),
+      });
+      console.log(`Contact origin ${origin}: HTTP ${r.status}`);
+      if (r.status === 403) failures.push(`**Contact form refused from ${origin}:** /api/db answered 403. Add it to ALLOWED_ORIGINS in api/_lib.js.`);
+    } catch (err) {
+      warnings.push(`**Contact origin probe inconclusive for ${origin}:** ${err.message}`);
+    }
+  }
+
   const chat = await probeChat();
   const chatText = chat.body?.content?.[0]?.text;
   console.log(`AI /api/chat: HTTP ${chat.status} in ${chat.ms}ms`);

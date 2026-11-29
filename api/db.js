@@ -2,7 +2,7 @@
 
 import {
   checkRateLimit, extractIP, EMAIL_RE, escapeHtml, verifyAuthToken,
-  SUPABASE_URL, SUPABASE_SERVICE_KEY, SITE_URL, NOTIFY_EMAIL,
+  SUPABASE_URL, SUPABASE_SERVICE_KEY, SITE_URL, ALLOWED_ORIGINS, NOTIFY_EMAIL,
   supabase, sendEmail, makeUnsubToken,
 } from './_lib.js';
 
@@ -32,7 +32,8 @@ const PAGE_KEY_RE  = /^[\w\-./]+$/;
 const STABLE_ID_RE = /^[\w\-]+$/;
 
 export default async function handler(req, res) {
-  res.setHeader('Access-Control-Allow-Origin', SITE_URL);
+  res.setHeader('Access-Control-Allow-Origin', ALLOWED_ORIGINS.has(req.headers.origin) ? req.headers.origin : SITE_URL);
+  res.setHeader('Vary', 'Origin');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
   if (req.method === 'OPTIONS') return res.status(200).end();
@@ -52,7 +53,7 @@ export default async function handler(req, res) {
 
   // Origin + rate-limit guard for state-changing POST actions
   if (req.method === 'POST' && (action === 'contact' || action === 'subscribe')) {
-    if (SITE_URL && req.headers.origin && req.headers.origin !== SITE_URL) {
+    if (req.headers.origin && !ALLOWED_ORIGINS.has(req.headers.origin)) {
       return res.status(403).json({ error: 'Forbidden' });
     }
     const ip = extractIP(req);
