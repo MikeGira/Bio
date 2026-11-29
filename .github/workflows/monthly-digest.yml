@@ -57,6 +57,7 @@ jobs:
           SENT=$(echo "$RESPONSE" | jq -r '.sent // 0')
           FAILED=$(echo "$RESPONSE" | jq -r '.failed // 0')
           echo "Digest result: sent=$SENT failed=$FAILED"
+          echo "$RESPONSE" | jq -r '[.errors[]?.error] | unique | .[]' > "$RUNNER_TEMP/digest-errors.txt" || true
           if [ "$FAILED" -gt 0 ] && [ "$SENT" -eq 0 ]; then
             echo "::error::Digest failed for every subscriber."
             exit 1
@@ -71,9 +72,16 @@ jobs:
         run: |
           gh label create digest --color d93f0b --description "Automated digest delivery findings" -R "$REPO" 2>/dev/null || true
           TODAY=$(date -u +%F)
-          BODY="The monthly subscriber digest failed to send on $TODAY. See the run log: $RUN_URL
+          ERRS=$(cat "$RUNNER_TEMP/digest-errors.txt" 2>/dev/null || true)
+          if [ -n "$ERRS" ]; then
+            BODY="The monthly subscriber digest failed to send on $TODAY. See the run log: $RUN_URL
+
+          Provider error (verbatim): $ERRS"
+          else
+            BODY="The monthly subscriber digest failed to send on $TODAY. See the run log: $RUN_URL
 
           Most common cause: the ANALYTICS_PASSWORD repo secret is missing or no longer matches the Vercel env var. Fix: gh secret set ANALYTICS_PASSWORD -R $REPO then re-run the workflow (workflow_dispatch)."
+          fi
           EXISTING=$(gh issue list -R "$REPO" --label digest --state open --json number --jq '.[0].number')
           if [ -n "$EXISTING" ]; then
             gh issue comment "$EXISTING" -R "$REPO" --body "$BODY"
