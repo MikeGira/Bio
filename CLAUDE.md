@@ -37,7 +37,7 @@ A full-stack professional portfolio PWA for Michael Twagirayezu.
 | AI Proxy | api/chat.js — forces model, hides key, controls CORS |
 | Database | Supabase (PostgreSQL + REST API + Row Level Security) |
 | Email | Resend API (transactional email) |
-| Contact Form | Formspree + Supabase fallback |
+| Contact Form | /api/db: Supabase storage + Resend notification (Formspree removed 2026-11-28) |
 | Hosting | Vercel Free Hobby plan |
 | CI/CD | GitHub Actions (Gitleaks + CodeQL + Vercel smoke test) |
 | PWA | Service Worker + Web App Manifest |

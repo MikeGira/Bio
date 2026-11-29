@@ -4,7 +4,7 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
 <meta name="theme-color" content="#0c0c14"/>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com; connect-src 'self' https://formspree.io; img-src 'self' data: blob:; frame-ancestors 'none';"/>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://fonts.googleapis.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.gstatic.com; font-src https://fonts.gstatic.com; connect-src 'self'; img-src 'self' data: blob:; frame-ancestors 'none';"/>
 <meta name="referrer" content="strict-origin-when-cross-origin"/>
 <meta http-equiv="X-Content-Type-Options" content="nosniff"/>
 <meta name="description" content="Michael Twagirayezu, IT Systems Engineer, Multi-Cloud Architect & AI Solutions Innovator based in Toronto."/>
@@ -1282,7 +1282,7 @@ footer{border-top:1px solid var(--line2);padding:36px 0;position:relative;z-inde
       </div>
       <div class="form-card reveal">
         <h3>Send a Message</h3>
-        <div class="form-note"><strong>How this works</strong>Messages are submitted via Formspree and delivered directly to Michael's inbox. No data is stored beyond delivery.</div>
+        <div class="form-note"><strong>How this works</strong>Messages are saved securely and emailed to Michael. See the privacy policy for how long they are kept.</div>
         <div class="field"><label>Name</label><input type="text" id="fname" name="name" placeholder="Your full name" autocomplete="name" required/></div>
         <div class="field"><label>Email</label><input type="email" id="femail" name="email" placeholder="your@email.com" autocomplete="email" required/></div>
         <div class="field"><label>Opportunity</label><select id="ftype" name="opportunity"><option value="">Select type…</option><option>Full-time Role</option><option>Contract / Consulting</option><option>Business Partnership</option><option>Collaboration</option><option>Advisory / Speaking</option><option>Other</option></select></div>
@@ -1461,8 +1461,6 @@ const _sectionObs=new IntersectionObserver(entries=>{
 })();
 </script>
 <script>
-const FORMSPREE_ID = 'mrerqydd';
-
 document.getElementById('formSubmit').addEventListener('click', async function() {
   const name  = document.getElementById('fname').value.trim();
   const email = document.getElementById('femail').value.trim();
@@ -1481,32 +1479,23 @@ document.getElementById('formSubmit').addEventListener('click', async function()
 
   this.textContent = 'Sending…'; this.disabled = true;
 
-  // Try Formspree if configured, else fall back to mailto
-  if (FORMSPREE_ID && FORMSPREE_ID !== 'YOUR_FORM_ID') {
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, opportunity: type, message: msg })
-      });
-      if (res.ok) {
-        s.textContent = '✓ Message sent! Michael will respond within 24 hours.';
-        s.className = 'form-msg ok';
-        ['fname','femail','fmsg'].forEach(id => document.getElementById(id).value = '');
-        document.getElementById('ftype').value = '';
-      } else {
-        throw new Error('Formspree error');
-      }
-    } catch {
-      s.textContent = 'Delivery failed opening your email client as fallback.';
-      s.className = 'form-msg warn';
-      _mailtoFallback(name, email, type, msg);
-    }
-  } else {
-    // Mailto fallback until Formspree is configured
-    _mailtoFallback(name, email, type, msg);
-    s.textContent = '📬 Opening your email client… (configure Formspree for direct delivery)';
+  // Delivered by the site's own /api/db (Supabase + Resend). Formspree was removed 2026-11-28: the
+  // CSP header never allowed formspree.io, so that path failed on every submit.
+  try {
+    const res = await fetch('/api/db?action=contact', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name, email, opportunity: type, message: msg })
+    });
+    if (!res.ok) throw new Error('contact ' + res.status);
+    s.textContent = 'Message sent. Michael will reply within 24 hours.';
     s.className = 'form-msg ok';
+    ['fname','femail','fmsg'].forEach(id => document.getElementById(id).value = '');
+    document.getElementById('ftype').value = '';
+  } catch {
+    s.textContent = 'Delivery failed. Opening your email client instead.';
+    s.className = 'form-msg warn';
+    _mailtoFallback(name, email, type, msg);
   }
   this.textContent = 'Send Message →'; this.disabled = false;
 });
@@ -1541,17 +1530,6 @@ function track(event_type, metadata) {
   }).catch(() => {});
 }
 
-// Save contact form submission to Supabase
-const _origFormSubmit = document.getElementById('formSubmit');
-document.getElementById('formSubmit').addEventListener('click', function() {
-  const name  = document.getElementById('fname').value.trim();
-  const email = document.getElementById('femail').value.trim();
-  const type  = document.getElementById('ftype').value;
-  const msg   = document.getElementById('fmsg').value.trim();
-  if (name && email && msg) {
-    dbPost('contact', { name, email, opportunity: type, message: msg });
-  }
-}, true); // capture phase fires before the main handler
 
 // Track page view on load
 dbPost('pageview', { page: 'index' });
@@ -1764,7 +1742,7 @@ ${issueList}
 For each issue:
 1. Confirm whether it is a real vulnerability or a false positive in this client-side PWA context
 2. State what the automated system has already done (if the fix is pre-applied in code)
-3. Provide a one-sentence actionable recommendation for anything the site owner should do manually (e.g., GitHub settings, Formspree setup)
+3. Provide a one-sentence actionable recommendation for anything the site owner should do manually (e.g., GitHub settings)
 
 Be concise, technical, and professional. Format as a numbered list matching the issues above.`;
 
